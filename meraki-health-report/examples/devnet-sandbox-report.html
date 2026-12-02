@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meraki Health Report: Cisco DevNet sandbox org</title>
+<style>
+body{font-family:Inter,system-ui,sans-serif;color:#13201C;background:#F6F7F5;margin:0;line-height:1.5}
+main{max-width:1000px;margin:0 auto;padding:40px 20px}
+h1{margin:0 0 4px} .muted{color:#5B6B65}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.card{background:#fff;border:1px solid #DDE2DE;border-radius:12px;padding:16px}
+.card b{display:block;font-size:30px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #DDE2DE}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #E6EAE7;font-size:14px}
+th{background:#EEF2EF} .wrap{overflow-x:auto}
+</style></head><body><main>
+<h1>Meraki Health Report</h1>
+<p class="muted">Cisco DevNet sandbox org · 1 network · generated December 01, 2026 09:00 PM</p>
+<div class="cards">
+<div class="card"><b style="color:#0F766E">0</b>Online</div>
+<div class="card"><b style="color:#B45309">0</b>Alerting</div>
+<div class="card"><b style="color:#B91C1C">0</b>Offline</div>
+<div class="card"><b style="color:#6B7280">4</b>Dormant / unknown</div>
+</div>
+<h2>Fix list (most important first)</h2><ol><li>Licensing status is &#x27;License Required&#x27;. Meraki devices stop passing traffic without valid licenses: confirm licensing before anything else.</li>
+<li>4 device(s) are dormant (have never checked in or have been offline a long time). Bring them online or remove them from inventory so licenses and monitoring stay accurate.</li>
+<li>4 device(s) are not running their configured firmware version. Check Organization &gt; Firmware upgrades and schedule an upgrade window.</li>
+<li>Wi-Fi &#x27;branch_office - wireless WiFi&#x27; uses a shared password with WPA2 only. Consider WPA2/WPA3 transition mode and rotate the password when staff leave.</li>
+<li>4 device(s) have no name, only a serial number. Name them by site and role (e.g. BR1-MX-01) so alerts are readable.</li></ol>
+<h2>Licensing</h2><p>Status: License Required · Expires: N/A</p>
+<h2>Devices</h2><div class="wrap"><table>
+<tr><th>Name</th><th>Model</th><th>Network</th><th>Status</th><th>Firmware</th></tr>
+<tr><td>Q2XX-XXXX-0001</td><td>MX100</td><td>branch_office</td><td style='color:#6B7280;font-weight:600'>dormant</td><td>Not running configured version</td></tr>
+<tr><td>Q2XX-XXXX-0002</td><td>MS250-24</td><td>branch_office</td><td style='color:#6B7280;font-weight:600'>dormant</td><td>Not running configured version</td></tr>
+<tr><td>Q2XX-XXXX-0003</td><td>MR20</td><td>branch_office</td><td style='color:#6B7280;font-weight:600'>dormant</td><td>Not running configured version</td></tr>
+<tr><td>Q2XX-XXXX-0004</td><td>MV12W</td><td>branch_office</td><td style='color:#6B7280;font-weight:600'>dormant</td><td>Not running configured version</td></tr>
+</table></div>
+<p class="muted" style="margin-top:24px">Read-only report built with the Cisco Meraki Dashboard API.</p>
+</main></body></html>

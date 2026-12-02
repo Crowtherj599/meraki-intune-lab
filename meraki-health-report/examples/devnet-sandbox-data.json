@@ -1,0 +1,97 @@
+{
+  "org": {
+    "id": "000000",
+    "name": "Cisco DevNet sandbox org"
+  },
+  "networks": [
+    {
+      "id": "L_000000",
+      "name": "branch_office",
+      "productTypes": [
+        "appliance",
+        "camera",
+        "switch",
+        "wireless"
+      ],
+      "timeZone": "America/Los_Angeles"
+    }
+  ],
+  "devices": [
+    {
+      "serial": "Q2XX-XXXX-0001",
+      "name": "",
+      "model": "MX100",
+      "networkId": "L_000000",
+      "firmware": "Not running configured version",
+      "productType": "appliance"
+    },
+    {
+      "serial": "Q2XX-XXXX-0002",
+      "name": "",
+      "model": "MS250-24",
+      "networkId": "L_000000",
+      "firmware": "Not running configured version",
+      "productType": "switch"
+    },
+    {
+      "serial": "Q2XX-XXXX-0003",
+      "name": "",
+      "model": "MR20",
+      "networkId": "L_000000",
+      "firmware": "Not running configured version",
+      "productType": "wireless"
+    },
+    {
+      "serial": "Q2XX-XXXX-0004",
+      "name": "",
+      "model": "MV12W",
+      "networkId": "L_000000",
+      "firmware": "Not running configured version",
+      "productType": "camera"
+    }
+  ],
+  "statuses": [
+    {
+      "serial": "Q2XX-XXXX-0001",
+      "status": "dormant",
+      "lastReportedAt": null,
+      "productType": "appliance"
+    },
+    {
+      "serial": "Q2XX-XXXX-0002",
+      "status": "dormant",
+      "lastReportedAt": null,
+      "productType": "switch"
+    },
+    {
+      "serial": "Q2XX-XXXX-0003",
+      "status": "dormant",
+      "lastReportedAt": null,
+      "productType": "wireless"
+    },
+    {
+      "serial": "Q2XX-XXXX-0004",
+      "status": "dormant",
+      "lastReportedAt": null,
+      "productType": "camera"
+    }
+  ],
+  "licensing": {
+    "status": "License Required",
+    "expirationDate": "N/A",
+    "licensedDeviceCounts": {}
+  },
+  "ssids": [
+    {
+      "number": 0,
+      "name": "branch_office - wireless WiFi",
+      "enabled": true,
+      "authMode": "psk",
+      "encryptionMode": "wpa",
+      "wpaEncryptionMode": "WPA2 only",
+      "splashPage": "None",
+      "ipAssignmentMode": "Bridge mode",
+      "networkName": "branch_office"
+    }
+  ]
+}
