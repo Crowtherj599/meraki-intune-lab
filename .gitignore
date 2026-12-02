@@ -1,0 +1,22 @@
+# Secrets: never commit
+.env
+*.env
+*.key
+*.pem
+*.pfx
+secrets.*
+config.local.*
+
+# Generated reports (may contain real device names)
+*_report.html
+report.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
