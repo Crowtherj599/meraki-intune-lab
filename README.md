@@ -9,8 +9,9 @@ Each lab is written up as a short case study: **the problem → the configuratio
 | Lab | What it shows | Status |
 |---|---|---|
 | [Meraki health report](meraki-health-report/) | Python + Meraki Dashboard API turning org data into a plain-English report and prioritized fix list | Done: tested on the Cisco DevNet sandbox |
-| [Intune lab 1: compliance & BitLocker baseline](intune-labs/) | Enrolling Windows devices, compliance policy, BitLocker, Windows Update rings, troubleshooting a failed compliance check | In progress: 9/10 compliant |
-| Intune lab 2: Conditional Access & Autopilot | Requiring compliant devices + MFA, zero-touch device setup | Planned |
+| [Intune lab 1: compliance & BitLocker baseline](intune-labs/#lab-1-compliance--bitlocker-baseline) | Enrolling Windows devices, compliance policy, BitLocker, Windows Update rings, finding an encrypted-but-unprotected drive | BitLocker fixed, key escrowed |
+| [Intune lab 2: Conditional Access rollout](intune-labs/#lab-2-conditional-access-rollout) | MFA for all, legacy auth blocked, compliant device required; report-only first, then enforced | Done |
+| Intune lab 3: Autopilot | Zero-touch device setup | Planned |
 
 ## Ground rules for this repo
 
