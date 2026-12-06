@@ -4,12 +4,13 @@ Built in my own Microsoft 365 Business Premium lab tenant, with a Windows 11 Ent
 
 - [Lab 1: Compliance & BitLocker baseline](#lab-1-compliance--bitlocker-baseline)
 - [Lab 2: Conditional Access rollout](#lab-2-conditional-access-rollout)
+- [Lab 3: Autopilot zero-touch setup + Win32 app](#lab-3-autopilot-zero-touch-setup--win32-app)
 
 ---
 
 ## Lab 1: Compliance & BitLocker baseline
 
-**Status:** BitLocker fixed and recovery key escrowed. Firewall and antivirus status reporting being re-checked after a reboot.
+**Status:** Complete. 10 of 10 compliance checks passing.
 
 **Problem:** A small business has Windows laptops with no central management: no encryption, inconsistent updates, and no way to tell if a lost device is protected.
 
@@ -54,7 +55,9 @@ Result: **Protection On** with one TPM and one recovery password protector. Intu
 
 ![Compliance after BitLocker fix](screenshots/05-compliance-after-bitlocker.png)
 
-Firewall and antivirus briefly reported `2016345612 (SyncML 500)` right after the restart, a reporting error rather than a failed check. They were compliant before the reboot and are being re-checked.
+Firewall and antivirus briefly reported `2016345612 (SyncML 500)` right after the restart, a reporting error rather than a failed check. The next check-in cleared it: **10 of 10 compliant.**
+
+![10 of 10 compliant](screenshots/09-compliance-10of10.png)
 
 ### What I'd do for a real client
 
@@ -110,3 +113,52 @@ The same sign-in from the unmanaged PC is blocked. No one was locked out.
 - **Roll out by group:** IT first, then department by department, reviewing report-only results for each.
 - **Restrict the Entra admin center** for non-admins.
 - **Self-service password reset** with MFA, so stricter sign-in rules don't flood the help desk.
+
+---
+
+## Lab 3: Autopilot zero-touch setup + Win32 app
+
+**Status:** Complete.
+
+**Problem:** Setting up or reassigning a laptop takes a technician an hour or more, and every machine ends up slightly different.
+
+### Autopilot
+
+1. Collected the hardware hash in the VM with `Get-WindowsAutopilotInfo -OutputFile` and imported the CSV in Intune (Devices > Windows > Enrollment > Devices).
+2. Dynamic device group **LAB - Autopilot Devices**: `(device.devicePhysicalIDs -any (_ -startsWith "[ZTDid]"))`.
+3. Deployment profile (user-driven, Microsoft Entra joined): license and privacy screens hidden, **standard user**, name template `LAB-%RAND:5%`.
+
+![Autopilot profile](screenshots/10-autopilot-profile.png)
+
+![Device assigned](screenshots/11-autopilot-device-assigned.png)
+
+### Win32 app (7-Zip)
+
+- Packaged the MSI with Microsoft's Win32 Content Prep Tool: `IntuneWinAppUtil.exe -c .\source -s 7z2606-x64.msi -o .\output -q`.
+- Install `msiexec /i "7z2606-x64.msi" /qn` as System; uninstall by product code; x64 only; restart behavior from return codes.
+- Detection: MSI product code.
+- Assigned **Required** to the Autopilot device group.
+- Why Win32 and not a plain MSI line-of-business app: Microsoft advises against mixing the two during Autopilot, and Win32 adds detection, requirements and supersedence.
+
+![Program settings](screenshots/13-win32-program.png)
+
+![Detection rule](screenshots/14-win32-detection.png)
+
+### Test
+
+Remote **Wipe** from Intune. The VM reset, picked up its Autopilot profile, and the test user signed in with MFA. Result: Entra joined, enrolled with the test user as primary user, named **LAB-09347**, user is not a local admin, and 7-Zip installed silently by the Intune Management Extension.
+
+![Setting up](screenshots/12-autopilot-setting-up.png)
+
+![Device name](screenshots/15-autopilot-device-name.png)
+
+![7-Zip installed](screenshots/16-win32-installed-start.png)
+
+### Lessons
+
+- Wait for **Profile status: Assigned** before wiping, or the device gets plain Windows setup.
+- Device names are limited to 15 characters, so `%SERIAL%` didn't fit a VirtualBox serial; used `%RAND:5%`.
+- Win32 apps come after the Intune Management Extension installs; a device sync speeds up the first check.
+- A freshly rebuilt device shows Noncompliant until BitLocker finishes and a new health report arrives.
+- Push the time zone by policy; the rebuild defaulted to Pacific.
+- Intune's profile name field rejected parentheses, hyphens and `%`.
