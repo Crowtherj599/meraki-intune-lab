@@ -162,3 +162,48 @@ Remote **Wipe** from Intune. The VM reset, picked up its Autopilot profile, and 
 - A freshly rebuilt device shows Noncompliant until BitLocker finishes and a new health report arrives.
 - Push the time zone by policy; the rebuild defaulted to Pacific.
 - Intune's profile name field rejected parentheses, hyphens and `%`.
+
+---
+
+## Lab 4: Locked down by default (LAPS, noncompliance actions, update control)
+
+**Status:** Complete.
+
+**Problem:** With users as standard users, IT still needs a safe way to get admin rights on a PC. Users also need warning before Conditional Access cuts them off, and IT needs control over Windows versions and emergency patches.
+
+### Windows LAPS
+
+Intune account protection policy (Local admin password solution):
+
+- Backup directory: Microsoft Entra ID only. Password age: 7 days.
+- Automatic account management: a new custom admin account named `lapsadmin`, enabled, managed by Windows.
+- Post-authentication action: reset the password and sign out the managed account, with a 1-hour delay.
+
+![LAPS policy](screenshots/17-laps-policy.png)
+
+**Test:** On LAB-09347 (standard user), read the password in Intune and used it to open an elevated PowerShell as `lapsadmin`. `manage-bde -status C:` showed Protection On with TPM and recovery password protectors.
+
+![Elevated as lapsadmin](screenshots/19-laps-elevated-bitlocker.png)
+
+### Noncompliance actions
+
+On the compliance policy: email the end user immediately using a notification template, and mark the device noncompliant after a 1-day grace period.
+
+![Noncompliance actions](screenshots/18-noncompliance-actions.png)
+
+### Update control
+
+- **Feature update policy:** `LAB - Feature Update - Hold on Windows 11 26H2`, required. Holds devices on 26H2 until IT approves the next version; monthly security updates still come through the update ring.
+- **Expedited quality update:** `LAB - Expedite 2026.11 B Security Update`, restart enforced after 1 day. Only acts on devices below that patch level.
+- Both require the tenant's Windows diagnostic data setting (Tenant administration > Connectors and tokens > Windows data). Without it, the policies save but don't apply.
+
+![Feature update](screenshots/20-feature-update-policy.png)
+
+![Expedite](screenshots/21-expedite-policy.png)
+
+### Lessons and next steps
+
+- Treat a LAPS password as single-use; the post-authentication reset enforces it.
+- Restrict who can read LAPS passwords and BitLocker keys, and block users from viewing their own recovery keys in the self-service portal.
+- Review the Entra audit log for password reads.
+- Pilot feature updates with a small IT group before the whole fleet. Save expedite for actively exploited flaws, because it forces restarts during the workday.
